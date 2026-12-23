@@ -51,6 +51,9 @@ Save that setup to the keyboard. Before using the adapter, check that a light
 press moves the stick a little and a deeper press moves it farther. Humanizer
 receives that stick movement, so you can use a different key layout if you prefer.
 
+If you plan to use **Stick Curves** in Humanizer, start with **Linear** in your
+keyboard's gamepad settings. Otherwise, both curves will shape your movement.
+
 **If your keyboard offers square or circular stick output, choose square.**
 That gives Humanizer's Circularity control the most room to shape the outer edge.
 
@@ -66,9 +69,11 @@ keyboard's own software. Both approaches work.
 
 ### 2. Install the firmware
 
-Download the firmware package linked above and extract the ZIP. Keep its
-`.uf2` firmware and `Analog Gamepad Helper.html` together—use the configurator
-that came with the firmware you're installing.
+> **Before updating**, back up any setups you want to keep using
+> **Profiles → Save config** in your current Studio.
+
+Download the firmware package linked above and extract the ZIP. Always use
+the `.uf2` firmware and `Analog Gamepad Helper.html` from the same ZIP.
 
 1. Connect the board's USB-C port to your PC using a data-capable cable.
 2. Enter its bootloader:
@@ -118,31 +123,37 @@ Those values are just a starting point. More smoothing makes movement more
 gradual and takes longer to follow your changes.
 
 For a ready-made setup, open **Profiles → Browser presets → Load a preset**.
-Under **Built-in presets**, choose **Suggested Starting Point** or
-**Guitar Pandas' Settings**, the author's personal setup. Both are included in
-Studio; you don't need to download a config file. Selecting one loads it.
+Selecting a preset applies it immediately. No separate config file is needed.
 
-![Browser Presets with the author's built-in Guitar Pandas' Settings selected](docs/user-guide/screenshots/browser-presets.png)
+- **Balanced** is a gentle starting point with one steady response speed.
+- **Guitar Pandas' Settings (Classic)** uses more smoothing on light presses.
+  Response is 50/25/10% for low, medium and full deflection, with 10% Return
+  and 25% Thumb Strength.
+- **Guitar Pandas' Settings (Curved)** pairs 59/35/20% Response, 12% Return
+  and 35% Thumb Strength with **Roll Control 01** at 80% strength. Try it
+  if you find it hard to keep a steady speed while rolling between keys.
+- **Clean Slate** turns movement effects off. It's the first-time default.
 
-**Suggested Starting Point** uses these settings:
+![Guitar Pandas' Settings (Curved) selected in Browser presets](docs/user-guide/screenshots/browser-presets.png)
+
+Here are the settings for **Balanced**.
 
 | Setting | Value |
 | --- | --- |
 | Circularity | On, 3% |
-| Response | Exponential, Global 10% |
+| Response | Phase-Aware, Global 10% |
 | Return | 10% |
+| Stick Curves / Anti-Deadzone | Off / 0% |
 | Maximum Angular Offset | 2° |
 | Outward Arc / Return Arc | Up to 2° each |
 | Wander Amount / Speed | 10% each |
 | Thumb Emulation | On, Simple, Strength 25% |
 
-Both presets are optional starting points. Try either one, then adjust to taste.
-
 ### Start fresh whenever you like
 
-**Reset All Values** clears your current tuning to a clean starting point:
-smoothing, arc, offset, and wander amounts are zero, Thumb Emulation is off,
-and Circularity is at 50% with **Apply Circularity unchecked**. All deflection
+**Reset All Values** loads Clean Slate. Smoothing, arc, offset, wander and
+Anti-Deadzone are at zero. Thumb Emulation and the response curve are off.
+Circularity is at 50% with **Apply Circularity unchecked**. All deflection
 smoothing points are zero too. Inactive Advanced controls keep their normal
 defaults, ready for when you choose to use them.
 
@@ -164,6 +175,7 @@ sections alone and are also available in **All Tunings**.
 | **Arc** | A varying bend while moving outward or returning inward. |
 | **Wander** | Small changes in direction while holding steady, with separate amount and speed controls. |
 | **Thumb Emulation** | Extra help connecting turns and controlling their radius. It starts off; enable it and raise Strength to try it. |
+| **Stick Curves** | How stick travel maps to output after smoothing. Anti-Deadzone works independently. |
 | **All Tunings** | Every tuning section together, with Live Preview still available. |
 
 Each control has its own explanation in Studio, so you don't need to memorize
@@ -178,6 +190,39 @@ When using either deflection-based mode, the Global smoothing slider is disabled
 uses its preset; Advanced brings back your custom values. Strong settings can
 make changes in direction or circle size take noticeably longer, so try small
 adjustments first.
+
+### Stick Curves and Anti-Deadzone
+
+**Smoothing** controls how quickly the stick responds. A **stick curve** changes
+how much output you get at each position after smoothing. It keeps your direction.
+
+Open **Stick Curves**, turn on **Enable Response Curve** and try **Resistance**
+for finer walking control. Start with **Global** smoothing for one steady response
+speed, or use **Deflection Based** if you prefer more smoothing on light presses.
+
+**Want steadier turns?** Select **Roll Control 01** in Stick Curves to try
+just the curve from the Curved preset. Turn on **Show test input**. At 80%
+strength with Anti-Deadzone off, moving the slider from 43% to 60% raises
+output from 43% to about 50%. That gives you more travel for a small change
+in speed.
+
+![Roll Control 01 at 80% strength with the gold bars at 43% and 100%](docs/user-guide/screenshots/stick-curves.png)
+
+- **Gold bars** set the range the curve shapes. Start at 10–90% to keep
+  light presses and the last push to full speed familiar. Roll Control 01
+  starts at 43% to leave lighter presses alone. Moving a bar stretches or
+  compresses the shape. Outside the bars, response stays linear before
+  Anti-Deadzone.
+- **Curve strength** blends your curve with Linear (dashed). The dots
+  follow the bright line showing actual output. Drag a dot or type a value.
+  Click between the bars to add a point, up to 16. Right-click to remove one.
+  At 0% strength, dots move only sideways.
+- **Flat sections** can make turns look unnaturally uniform. If Studio
+  highlights a section in amber, try a gentle upward slope or lower the strength.
+- **Anti-Deadzone** can help if slow walking cuts out. Try lowering your
+  game's left-stick inner deadzone first. If needed, use the smallest lift
+  that helps. A 2% lift turns 12% output into 13.76%. Center stays at zero,
+  and the lift works even with the response curve off.
 
 ## See what your settings are doing
 
@@ -212,8 +257,23 @@ Humanizer processes it.
   choose **Save config** to keep a copy you can restore, move to another computer,
   or share. Choose **Load config** to open one.
 
-Loading a preset or JSON config does not save it to the Waveshare. Choose
-**Save to device** when you're happy with the current configuration.
+### Share a profile or just a curve
+
+Copy a code into a forum post or message. The person receiving it can
+review the name and settings before loading.
+
+- **Full setup (AKH)** — In **Profiles**, choose **Share profile**, check
+  or edit the name and select **Copy code**. To try someone's setup, choose
+  **Load profile code**, paste the code and select **Load profile**.
+  Choose **Save current settings to browser** to keep a named copy.
+- **Stick curve only (AKC)** — In **Stick Curves**, choose **Share curve → Copy code**.
+  To try one, choose **Load code**, paste it and select **Load curve**.
+  This leaves your response curve switch, Anti-Deadzone and other tuning
+  alone. Use **Save curve** to keep a browser copy or **Download JSON**
+  for a backup. Restore a curve file with **Load JSON**.
+
+Loading a preset, file or code applies it live when linked. Choose
+**Save to device** when you want to keep the current tuning on the Waveshare.
 
 **To change your setup later:** reopen Studio, click **Link to hardware** if
 it hasn't already linked, make your changes, then click **Save to device**
