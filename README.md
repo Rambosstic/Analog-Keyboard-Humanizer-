@@ -119,8 +119,8 @@ the movement immediately. A useful first experiment is:
 2. Try quick presses, gradual releases, and rolling between neighboring keys.
 3. Compare **Phase-Aware** at the same values, then adjust to taste.
 
-Those values are just a starting point. More smoothing makes movement more
-gradual and takes longer to follow your changes.
+Try [tuning with two keys](#tune-smoothing-with-two-keys) to find the lowest
+settings that feel smooth and responsive on your keyboard.
 
 For a ready-made setup, open **Profiles → Browser presets → Load a preset**.
 Selecting a preset applies it immediately. No separate config file is needed.
@@ -148,6 +148,26 @@ Here are the settings for **Balanced**.
 | Outward Arc / Return Arc | Up to 2° each |
 | Wander Amount / Speed | 10% each |
 | Thumb Emulation | On, Simple, Strength 25% |
+
+### Tune smoothing with two keys
+
+**Higher smoothing doesn't mean more realistic movement.** Use just enough to
+smooth out the little steps you see in the trail while keeping strafing responsive.
+
+1. In **Response**, choose **Global**. Set **Response** and **Return** to 0%.
+   In **Live Preview**, choose **Side by side** to compare raw input with
+   processed output.
+2. **Press slowly.** Press forward and right together (for example, W and D)
+   so the dot moves diagonally away from center. If the trail looks like
+   tiny stairs, raise **Response** a little and repeat until the steps smooth out.
+3. **Release slowly.** Ease both keys up together so the dot travels back
+   toward center. Raise **Return** a little at a time until that part of
+   the trail looks smooth.
+4. **Check the feel.** Strafe left and right, then stop. If direction changes
+   feel sluggish, lower **Response**. If you keep moving after letting go,
+   lower **Return**.
+
+It's fine if the two values differ or the trail still has a little wobble.
 
 ### Start fresh whenever you like
 
